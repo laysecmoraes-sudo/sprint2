@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestão de Vendas - Restaurante</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>👨‍💼 Painel Administrativo</h1>
+        <div class="resumo-caixa">
+            <h2 id="faturamento-total">Faturamento Total: R$ 0,00</h2>
+        </div>
+    </header>
+
+    <section class="form-container">
+        <form id="form-produto">
+            <input type="text" id="nome" placeholder="Nome" required>
+            <input type="number" id="preco" placeholder="Preço Base" step="0.01" required>
+            <textarea id="descricao" placeholder="Descrição" required></textarea>
+            
+            <select id="categoria" onchange="document.getElementById('check-alcool').style.display = this.value === 'bebida' ? 'block' : 'none'">
+                <option value="lanche">Lanche</option>
+                <option value="bebida">Bebida</option>
+            </select>
+
+            <div id="check-alcool" style="display: none;">
+                <label><input type="checkbox" id="isAlcoolica"> Bebida Alcoólica?</label>
+            </div>
+
+            <input type="file" id="imagem" accept="image/*" required>
+            <button type="submit">Cadastrar no Cardápio</button>
+        </form>
+    </section>
+
+    <main id="container-cardapio" class="grid-cardapio"></main>
+
+    <script src="script.js"></script>
+</body>
+</html>
